@@ -1,0 +1,14 @@
+[project]
+name = "local-llm-brief"
+version = "0.1.0"
+description = "Local-first CLI that summarizes long documents via an OpenAI-compatible endpoint (default Ollama), writing Markdown output."
+requires-python = ">=3.9"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+
+[project.scripts]
+brief = "brief:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
