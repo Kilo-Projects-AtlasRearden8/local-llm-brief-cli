@@ -68,6 +68,17 @@ def test_chunk_text_short_document_stays_one_chunk():
     assert chunks == [text]
 
 
+def test_chunk_text_preserves_all_content():
+    text = ("First paragraph about something important. " * 20) + "\n\n" + (
+        "Second paragraph about something else important. " * 20
+    )
+    chunks = brief.chunk_text(text, size=300, overlap=50)
+    assert len(chunks) > 1
+    # Every sentence from the original appears in at least one chunk.
+    for sentence in brief._sentences(text):
+        assert any(sentence in c for c in chunks), f"lost sentence: {sentence!r}"
+
+
 def test_chunk_text_rejects_bad_size():
     with pytest.raises(brief.BriefError):
         brief.chunk_text("x", size=0)

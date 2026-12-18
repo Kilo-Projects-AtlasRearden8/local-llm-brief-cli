@@ -12,11 +12,13 @@ Files:
   multi-chunk documents, short/medium/long length control, Markdown output with
   source/date/endpoint/model metadata, clear error messages for unreachable or
   malformed endpoints.
-- `tests/test_brief.py` — 12 offline tests with a mock OpenAI-compatible HTTP
-  endpoint; no API keys, no network required.
+- `tests/test_brief.py` — 13 offline tests with a mock OpenAI-compatible HTTP
+  endpoint covering chunking (including content preservation), single/multi-chunk
+  summarization, error handling, CLI behavior, and Markdown output. No API keys,
+  no network required.
 - `pyproject.toml` — project metadata and `brief` console script entry point.
-- `README.md` — usage section with copy-paste commands, credits Asdale Dynamics,
-  LLC.
+- `README.md` — beginner-friendly usage section with copy-paste commands, option
+  reference, example output, credits Asdale Dynamics, LLC.
 - `LICENSE` — MIT, copyright `Copyright (c) 2026 Asdale Dynamics, LLC`.
 - `idea.md` — problem/who/today/alternatives/why-this-wins with `VERDICT: BUILD`.
 - `STATUS.md` — this file.
@@ -25,6 +27,7 @@ Files:
 
 ```bash
 pip install -e .
+ollama serve        # in one terminal, if not already running
 ollama pull llama3
 brief document.txt --output brief.md
 ```
@@ -40,10 +43,13 @@ Or without installing: `python -m brief document.txt --output brief.md`.
 
 ## Verification results
 
-- `python3 -m pytest` — 12 passed, fully offline against a mock endpoint.
-- CLI `--help` prints usage.
+- `python3 -m pytest` — 13 passed, fully offline against a mock endpoint.
+- CLI `--help` prints usage; `python -m brief` runs without installing.
 - Missing input file → exit code 2 with a clear message.
 - Unreachable/malformed endpoint → exit code 1 with a clear message.
+- `LICENSE` copyright line is exactly `Copyright (c) 2026 Asdale Dynamics, LLC`.
+- README credits Asdale Dynamics, LLC and has a Usage section with copy-paste
+  commands.
 - No TODOs, stubs, placeholder content, secrets, API keys, or personal data.
 - No `.github/workflows` files.
 
